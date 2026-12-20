@@ -1,0 +1,50 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: nexcent_lab3_db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-nexcent_root_2026}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-nexcent_travel}
+      MYSQL_USER: ${MYSQL_USER:-nexcent_user}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-nexcent_password_2026}
+      TZ: Europe/Moscow
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    ports:
+      - "3307:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./database/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u root -p$${MYSQL_ROOT_PASSWORD} --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 20s
+
+  web:
+    build: .
+    command: ["sh", "-c", "php /var/www/app/migrate.php && exec apache2-foreground"]
+    container_name: nexcent_lab3_web
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_NAME: ${MYSQL_DATABASE:-nexcent_travel}
+      DB_USER: ${MYSQL_USER:-nexcent_user}
+      DB_PASSWORD: ${MYSQL_PASSWORD:-nexcent_password_2026}
+      APP_URL: http://localhost:8080
+      APP_ENV: production
+      TZ: Europe/Moscow
+    ports:
+      - "8080:80"
+    volumes:
+      - ./public:/var/www/html
+      - ./app:/var/www/app
+
+volumes:
+  db_data:
+    name: nexcent_lab3_db_data

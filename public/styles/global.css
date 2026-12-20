@@ -1,0 +1,176 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-shade-1);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+.main {
+  min-height: 60vh;
+}
+
+.section {
+  padding-top: 48px;
+  padding-bottom: 48px;
+}
+
+.section_surface_silver {
+  background-color: var(--color-silver);
+}
+
+.section__head {
+  margin-bottom: 28px;
+}
+
+.section__head_center {
+  text-align: center;
+  max-width: 640px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.section__title {
+  margin: 0 0 8px;
+  font-size: clamp(24px, 3vw, 36px);
+  line-height: 1.22;
+}
+
+.section__subtitle {
+  margin: 0;
+  color: var(--color-grey);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+/* БЭМ-блок: button (состояния Default, Hover, Focus, Active, Disabled + prefers-reduced-motion) */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 12px 24px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 20px;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+}
+
+.button_size_s {
+  min-height: 40px;
+  padding: 10px 18px;
+  font-size: 14px;
+}
+
+.button__icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.button_theme_primary {
+  background-color: var(--color-primary-btn);
+  color: var(--color-white);
+}
+
+.button_theme_primary:hover {
+  background-color: var(--color-shade-1);
+}
+
+.button_theme_primary:focus-visible {
+  outline: 2px solid var(--color-shade-2);
+  outline-offset: 2px;
+}
+
+.button_theme_primary:active {
+  background-color: var(--color-shade-2);
+  transform: scale(0.98);
+}
+
+.button_theme_primary:disabled {
+  background-color: var(--color-silver);
+  color: var(--color-grey-blue);
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.button_theme_secondary {
+  background-color: var(--color-white);
+  color: var(--color-primary-btn);
+  border-color: var(--color-primary-btn);
+}
+
+.button_theme_secondary:hover {
+  background-color: var(--color-tint-5);
+}
+
+.button_theme_secondary:active {
+  transform: scale(0.98);
+}
+
+.button_theme_secondary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .button,
+  .burger__line,
+  .nav__list {
+    transition: none;
+  }
+}
